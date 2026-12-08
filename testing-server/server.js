@@ -119,3 +119,10 @@ app.listen(5001, function () {
 //we can retrieve that info on the server-side using request.body
 
 //in order to use req.body, we need to include the app.use(express.urlencoded({ extended: true })); in the middleware;
+
+//DONT FORGET TO SAVE
+
+//1. git status
+//2. git add .
+//3. git commit -m "input your text here"
+//4. git push
