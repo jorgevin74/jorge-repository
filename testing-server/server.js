@@ -24,12 +24,14 @@ const app = express();
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 
+let recievedData = [];
+
 // 4.) Set up the routing
 // We set up the GET request in the first example
 
-app.get("/", (request, response) => {
-  response.send("server is working");
-});
+// app.get("/", (request, response) => {
+//   response.send("server is working");
+// });
 
 //first param = route / routing
 // in the route, you determine what will happen when a user visit's a certain page
@@ -69,8 +71,51 @@ app.get("/", (request, response) => {
 //tells the node app to listen to the requests on the particular port.
 //this is the absolute last thing you want to do in your server
 
-app.listen(5001, () => {
+app.get("/messages", (request, response) => {
+  if (recievedData.length == 0) {
+    //if no data send appropriate message
+    response.send("no messages yet... ");
+  } else {
+    //this will send a JSON response, populated with our data array
+    response.json({ messages: recievedData });
+  }
+});
+
+// This is the endpoint which receives the form's submitted data
+app.post("/submit", (request, response) => {
+  // Since our form's method is POST, we use app.get to handle the request.
+  // Our form's action attribute is "/submit", so
+  // the endpoint we create is called "/submit".
+
+  // request.query contains the data that was submitted in the form.
+  console.log(request.body);
+
+  // The "name" attribute on items inside of the form serves as the key inside of the request.query object.
+  // For example, our <textarea> element which holds the message has a name attribute of "message",
+  // So we can access its value (the text entered by the user) through "request.query.message".
+  console.log(request.body.message);
+
+  // We add all of our data to an array, so we can also display it through the /messages endpoint.
+  receivedData.push({
+    user: request.body.username,
+    message: request.body.message,
+  });
+
+  // We add a personalized follow-up message.
+  response.send("Thank you for your submission, " + request.query.username);
+});
+
+app.listen(5001, function () {
   console.log("server is running!");
 });
 
 //afterwards to test you would type "http://localhost:5001"
+
+//6.) sending date from client to server
+
+//we can construct a query using URLSearchParams(). The query is everything that comes after a ? in a url, and we can retrieve that information on the server-side using request.query
+
+//we can construct a BODY using options inside of a fetch request. The body is an object that comes through in the data of the request, so we can only see it by viewing the networking tab in our browser.
+//we can retrieve that info on the server-side using request.body
+
+//in order to use req.body, we need to include the app.use(express.urlencoded({ extended: true })); in the middleware;
