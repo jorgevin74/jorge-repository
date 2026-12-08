@@ -24,7 +24,7 @@ const app = express();
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 
-let recievedData = [];
+let receivedData = [];
 
 // 4.) Set up the routing
 // We set up the GET request in the first example
@@ -71,16 +71,6 @@ let recievedData = [];
 //tells the node app to listen to the requests on the particular port.
 //this is the absolute last thing you want to do in your server
 
-app.get("/messages", (request, response) => {
-  if (recievedData.length == 0) {
-    //if no data send appropriate message
-    response.send("no messages yet... ");
-  } else {
-    //this will send a JSON response, populated with our data array
-    response.json({ messages: recievedData });
-  }
-});
-
 // This is the endpoint which receives the form's submitted data
 app.post("/submit", (request, response) => {
   // Since our form's method is POST, we use app.get to handle the request.
@@ -103,6 +93,16 @@ app.post("/submit", (request, response) => {
 
   // We add a personalized follow-up message.
   response.send("Thank you for your submission, " + request.query.username);
+});
+
+app.get("/messages", (request, response) => {
+  if (recievedData.length == 0) {
+    //if no data send appropriate message
+    response.send("no messages yet... ");
+  } else {
+    //this will send a JSON response, populated with our data array
+    response.json({ messages: recievedData });
+  }
 });
 
 app.listen(5001, function () {
