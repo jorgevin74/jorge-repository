@@ -1,0 +1,24 @@
+:root {
+  --background-color: gray;
+}
+
+html {
+    /*makes width/height include padding and borders to prevent unexpected element growth*/
+    box-sizing: border-box;
+    /*enables smooth scrolling for anchor links*/
+    scroll-behavior: smooth;
+}
+
+/*all elements and psuedo-elements before and after, will use the same box sizing
+model as their parent (border-box) rather than the browser default
+*/
+
+*,
+*:before,
+*:after {
+    /*use inherit so you get component level control
+    if you decide to use a different box size for another selector. You can change that
+    selectors box-sizing without having to override the others.*/
+    /*every element inherits it's box sizing from it's parent (i.e in this case html)*/
+  box-sizing: inherit;
+}
