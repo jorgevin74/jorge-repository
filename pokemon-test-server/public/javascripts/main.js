@@ -12,7 +12,7 @@ async function fetchPokemon() {
       throw new Error("Could not fetch resource");
     }
     const data = await response.json();
-    // console.log(data);
+    console.log(data);
     const pokemonSprite = data.sprites.front_default;
     const imgElement = document.getElementById("pokemonSprite");
 
